@@ -1,0 +1,6 @@
+add_library(mutex_vs_spinlock_lib src/mutex_vs_spinlock.cpp)
+target_include_directories(mutex_vs_spinlock_lib PUBLIC include)
+
+add_executable(mutex_vs_spinlock_tests tests/mutex_vs_spinlock_tests.cpp)
+target_link_libraries(mutex_vs_spinlock_tests PRIVATE mutex_vs_spinlock_lib)
+add_test(NAME mutex_vs_spinlock_tests COMMAND mutex_vs_spinlock_tests)

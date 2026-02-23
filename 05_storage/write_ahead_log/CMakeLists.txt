@@ -1,0 +1,6 @@
+add_library(write_ahead_log_lib src/write_ahead_log.cpp)
+target_include_directories(write_ahead_log_lib PUBLIC include)
+
+add_executable(write_ahead_log_tests tests/write_ahead_log_tests.cpp)
+target_link_libraries(write_ahead_log_tests PRIVATE write_ahead_log_lib)
+add_test(NAME write_ahead_log_tests COMMAND write_ahead_log_tests)

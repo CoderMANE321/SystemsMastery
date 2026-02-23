@@ -1,0 +1,7 @@
+add_library(bytecode_vm_lib src/bytecode_vm.cpp)
+target_include_directories(bytecode_vm_lib PUBLIC include)
+target_link_libraries(bytecode_vm_lib PUBLIC tokenizer_lib)
+
+add_executable(bytecode_vm_tests tests/bytecode_vm_tests.cpp)
+target_link_libraries(bytecode_vm_tests PRIVATE bytecode_vm_lib)
+add_test(NAME bytecode_vm_tests COMMAND bytecode_vm_tests)

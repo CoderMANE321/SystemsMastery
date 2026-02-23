@@ -1,0 +1,6 @@
+add_library(custom_string_lib src/custom_string.cpp)
+target_include_directories(custom_string_lib PUBLIC include)
+
+add_executable(custom_string_tests tests/custom_string_tests.cpp)
+target_link_libraries(custom_string_tests PRIVATE custom_string_lib)
+add_test(NAME custom_string_tests COMMAND custom_string_tests)

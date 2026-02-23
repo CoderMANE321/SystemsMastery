@@ -1,0 +1,7 @@
+add_library(stream_kv_service_lib src/stream_kv_service.cpp)
+target_include_directories(stream_kv_service_lib PUBLIC include)
+target_link_libraries(stream_kv_service_lib PUBLIC thread_pool_lib mini_kv_store_lib)
+
+add_executable(stream_kv_service_tests tests/stream_kv_service_tests.cpp)
+target_link_libraries(stream_kv_service_tests PRIVATE stream_kv_service_lib)
+add_test(NAME stream_kv_service_tests COMMAND stream_kv_service_tests)

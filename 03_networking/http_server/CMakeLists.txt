@@ -1,0 +1,6 @@
+add_library(http_server_lib src/http_server.cpp)
+target_include_directories(http_server_lib PUBLIC include)
+
+add_executable(http_server_tests tests/http_server_tests.cpp)
+target_link_libraries(http_server_tests PRIVATE http_server_lib)
+add_test(NAME http_server_tests COMMAND http_server_tests)

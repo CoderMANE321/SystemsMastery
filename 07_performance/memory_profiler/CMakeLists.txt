@@ -1,0 +1,6 @@
+add_library(memory_profiler_lib src/memory_profiler.cpp)
+target_include_directories(memory_profiler_lib PUBLIC include)
+
+add_executable(memory_profiler_tests tests/memory_profiler_tests.cpp)
+target_link_libraries(memory_profiler_tests PRIVATE memory_profiler_lib)
+add_test(NAME memory_profiler_tests COMMAND memory_profiler_tests)

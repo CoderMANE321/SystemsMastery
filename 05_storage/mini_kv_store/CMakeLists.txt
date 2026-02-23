@@ -1,0 +1,7 @@
+add_library(mini_kv_store_lib src/mini_kv_store.cpp)
+target_include_directories(mini_kv_store_lib PUBLIC include)
+target_link_libraries(mini_kv_store_lib PUBLIC write_ahead_log_lib)
+
+add_executable(mini_kv_store_tests tests/mini_kv_store_tests.cpp)
+target_link_libraries(mini_kv_store_tests PRIVATE mini_kv_store_lib)
+add_test(NAME mini_kv_store_tests COMMAND mini_kv_store_tests)

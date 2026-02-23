@@ -1,0 +1,6 @@
+add_library(arena_allocator_lib src/arena_allocator.cpp)
+target_include_directories(arena_allocator_lib PUBLIC include)
+
+add_executable(arena_allocator_tests tests/arena_allocator_tests.cpp)
+target_link_libraries(arena_allocator_tests PRIVATE arena_allocator_lib)
+add_test(NAME arena_allocator_tests COMMAND arena_allocator_tests)

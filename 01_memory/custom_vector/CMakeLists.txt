@@ -1,0 +1,6 @@
+add_library(custom_vector_lib INTERFACE)
+target_include_directories(custom_vector_lib INTERFACE include)
+
+add_executable(custom_vector_tests tests/custom_vector_tests.cpp)
+target_link_libraries(custom_vector_tests PRIVATE custom_vector_lib)
+add_test(NAME custom_vector_tests COMMAND custom_vector_tests)

@@ -1,0 +1,6 @@
+add_library(thread_pool_lib src/thread_pool.cpp)
+target_include_directories(thread_pool_lib PUBLIC include)
+
+add_executable(thread_pool_tests tests/thread_pool_tests.cpp)
+target_link_libraries(thread_pool_tests PRIVATE thread_pool_lib)
+add_test(NAME thread_pool_tests COMMAND thread_pool_tests)

@@ -1,0 +1,6 @@
+add_library(lock_free_queue_lib INTERFACE)
+target_include_directories(lock_free_queue_lib INTERFACE include)
+
+add_executable(lock_free_queue_tests tests/lock_free_queue_tests.cpp)
+target_link_libraries(lock_free_queue_tests PRIVATE lock_free_queue_lib)
+add_test(NAME lock_free_queue_tests COMMAND lock_free_queue_tests)

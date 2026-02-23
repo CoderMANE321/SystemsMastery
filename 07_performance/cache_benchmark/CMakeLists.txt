@@ -1,0 +1,6 @@
+add_library(cache_benchmark_lib src/cache_benchmark.cpp)
+target_include_directories(cache_benchmark_lib PUBLIC include)
+
+add_executable(cache_benchmark_tests tests/cache_benchmark_tests.cpp)
+target_link_libraries(cache_benchmark_tests PRIVATE cache_benchmark_lib)
+add_test(NAME cache_benchmark_tests COMMAND cache_benchmark_tests)
